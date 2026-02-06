@@ -1,0 +1,23 @@
+{
+  "name": "yark-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:node": "bunx tsx --watch ./src/server.ts",
+    "deploy": "wrangler deploy",
+    "build": "bun build ./src/server.ts --outdir dist --packages external",
+    "start": "node ./dist/server.js"
+  },
+  "dependencies": {
+    "hono": "^4.7.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241230.0",
+    "@hono/node-server": "^1.14.0",
+    "@types/bun": "latest",
+    "typescript": "^5",
+    "wrangler": "^4"
+  }
+}
