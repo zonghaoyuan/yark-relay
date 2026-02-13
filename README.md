@@ -20,13 +20,11 @@ bun install
 bun run deploy
 ```
 
-Configure `RELAY_SECRET` in Cloudflare Dashboard → Settings → Variables.
-
 ### Docker (Self-hosted)
 
 ```bash
 docker build -t yark-relay .
-docker run -p 3000:3000 -e RELAY_SECRET=your-secret yark-relay
+docker run -p 3000:3000 yark-relay
 ```
 
 ### Local Development
@@ -41,8 +39,7 @@ bun run dev:node   # Node/Bun server
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `RELAY_SECRET` | No | — | Shared secret for authentication (via `X-Relay-Key` header) |
-| `RATE_LIMIT_RPM` | No | `30` | Max requests per minute per IP |
+| `RATE_LIMIT_RPM` | No | `5` | Max requests per minute per IP |
 | `PORT` | No | `4000` | Server port (Node/Docker only) |
 
 ## License

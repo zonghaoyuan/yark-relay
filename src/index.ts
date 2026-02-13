@@ -2,7 +2,6 @@ import { Hono } from "hono"
 import { cors } from "hono/cors"
 
 interface Env {
-  RELAY_SECRET?: string
   RATE_LIMIT_RPM?: string
 }
 
@@ -74,8 +73,7 @@ function buildUpstreamHeaders(req: Request): Headers {
       k.startsWith("x-forwarded-") ||
       k.startsWith("cdn-") ||
       k === "x-real-ip" ||
-      k === "host" ||
-      k === "x-relay-key"
+      k === "host"
     ) {
       return
     }
@@ -95,18 +93,9 @@ app.all("*", async (c) => {
     return c.text("Not Found", 404)
   }
 
-  // Authenticate with shared secret
-  const secret = c.env.RELAY_SECRET
-  if (secret) {
-    const relayKey = c.req.header("X-Relay-Key")
-    if (relayKey !== secret) {
-      return c.text("Forbidden", 403)
-    }
-  }
-
   // Rate limiting
   const ip = c.req.header("CF-Connecting-IP") || c.req.header("X-Real-IP") || "unknown"
-  const rpm = parseInt(c.env.RATE_LIMIT_RPM || "30", 10)
+  const rpm = parseInt(c.env.RATE_LIMIT_RPM || "5", 10)
   if (!checkRateLimit(ip, rpm)) {
     return c.text("Rate limit exceeded", 429)
   }
