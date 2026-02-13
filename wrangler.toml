@@ -1,11 +1,10 @@
 name = "yark-relay"
 main = "src/index.ts"
 compatibility_date = "2024-12-01"
+workers_dev = false
+
+# Custom domain relay.yark.me is configured via Workers Custom Domains API
+# (auto-manages DNS record and SSL certificate)
 
 [vars]
 RATE_LIMIT_RPM = "5"
-
-# Uncomment and configure after setting up the custom domain in Cloudflare Dashboard:
-# routes = [
-#   { pattern = "relay.yark.me/*", zone_name = "yark.me" }
-# ]
