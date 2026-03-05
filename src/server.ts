@@ -8,4 +8,4 @@ serve({
   port,
 })
 
-console.log(`Yark Relay running at http://localhost:${port}`)
+console.log(`Yak Relay running at http://localhost:${port}`)

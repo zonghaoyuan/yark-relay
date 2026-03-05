@@ -16,7 +16,7 @@ app.use(async (c, next) => {
 })
 
 // Health check
-app.get("/", (c) => c.text("Yark Relay is running"))
+app.get("/", (c) => c.text("Yak Relay is running"))
 app.get("/health", (c) => c.json({ status: "ok" }))
 
 // Proxy route definitions
